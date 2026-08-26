@@ -15,3 +15,21 @@
 | 대기 | 01_basic/profile.md | 어학 성적 없음 → 지원처 요구조건 확인 후 응시 여부 판단 (2026.09 지원 시작 전) | 2026-08-24 |
 | 대기 | 01_basic/profile.md | 정보처리기사 실기 응시 예정 회차 | 2026-08-24 |
 | 보류 | 01_basic/profile.md | 2025.11~2026.03 공백 = 프로젝트 지속. 어떤 프로젝트였는지는 경험 세션에서 확인 | 2026-08-24 |
+| **초안차단** | 02_experience/omok-graduation-project.md | 최적화 **전/후 비교 수치** (탐색 시간·노드 수). 없으면 개선 폭을 못 씀 | 2026-08-24 |
+| **초안차단** | 02_experience/omok-graduation-project.md | '보드 상태 기반' 전환의 **목적** — 중복 상태 제거가 맞는지 (초안에서 추정으로 서술함) | 2026-08-24 |
+| **초안차단** | 02_experience/omok-graduation-project.md | depth 10수 / **1초 기준을 왜 잡았는지** (면접 필출) | 2026-08-24 |
+| **초안차단** | 02_experience/omok-graduation-project.md | 도메인 가지치기의 실제 규칙 (예: 기존 돌 주변 N칸) | 2026-08-24 |
+| **초안차단** | 02_experience/omok-graduation-project.md | 네트워크 보안으로 **무엇을** 구현했는지 | 2026-08-24 |
+| **초안차단** | 02_experience/omok-graduation-project.md | 앱이 실제 대국 가능한 완성 상태였는지 | 2026-08-24 |
+| 대기 | 02_experience/ | **카카오테크 캠퍼스 / SKN AI캠프 프로젝트 미수집** — 소재가 오목 1건뿐이라 기술 문항 선택지가 없음 | 2026-08-24 |
+| 대기 | 03_narrative/values.md | 지원동기·입사후포부 계열 문항 작성 불가 (뿌리 경험 미수집) | 2026-08-24 |
+| 진행중 | 02_experience/kakao-nyangtodac-team-project.md | 카태캠 팀 프로젝트 — 코드 조사 완료, 세부 확인질문 파일 하단 참조 | 2026-08-24 |
+| 대기 | 02_experience/kakao-tech-campus.md | ERD 피드백 이후 실제 행동 변화 | 2026-08-24 |
+| 대기 | 02_experience/kakao-tech-campus.md | 클론 프로젝트 대상 / 본인 구현 범위 | 2026-08-24 |
+| 대기 | 02_experience/omok-graduation-project.md | 2학년이 몇 년도인지 (공익 복무기간과 함께 확정) | 2026-08-24 |
+
+---
+
+## 면접 숙지/학습이 필요한 항목
+사실 조회가 아니라 **공부하거나 기억을 복구해야 하는 것**은 [05_bank/interview-prep.md](../05_bank/interview-prep.md) 에서 관리한다.
+현재 등록: HTTP 3xx 메서드 보존(정리됨) / CORS / 프록시 뒤 Spring / 테스트 격리 / DDD 애그리거트 / N+1 / 오목 탐색 최적화 상세 / 알파고 논문 참고 범위
