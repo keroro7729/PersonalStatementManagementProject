@@ -27,6 +27,10 @@
 | 대기 | 02_experience/kakao-tech-campus.md | ERD 피드백 이후 실제 행동 변화 | 2026-08-24 |
 | 대기 | 02_experience/kakao-tech-campus.md | 클론 프로젝트 대상 / 본인 구현 범위 | 2026-08-24 |
 | 대기 | 02_experience/omok-graduation-project.md | 2학년이 몇 년도인지 (공익 복무기간과 함께 확정) | 2026-08-24 |
+| **대기(중요)** | 02_experience/ (신규 파일 예정) | **SKN 파이널 프로젝트 — 법인카드 정산 솔루션** (SKN29-FINAL-1TEAM). 미조사 | 2026-08-28 |
+| 대기 | 02_experience/skn-wooks-coding.md | 12일간 겪은 어려움·실패·갈등 (현재 성과만 있고 실패 소재 없음) | 2026-08-28 |
+| 대기 | 02_experience/skn-ai-camp.md | 1·2·3차 프로젝트가 각각 무엇이었는지 | 2026-08-28 |
+| 대기 | 02_experience/kakao-tech-campus.md | 카태캠에서 배운 협업·프로젝트 관리·기획 내용 | 2026-08-28 |
 
 ---
 

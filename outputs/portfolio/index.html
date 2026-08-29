@@ -1,0 +1,883 @@
+<title>김진욱 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap">
+
+<style>
+  :root {
+    --ground: #F1F2F4;
+    --surface: #FFFFFF;
+    --surface-sunk: #E9EBEE;
+    --ink: #15181D;
+    --ink-soft: #3C424B;
+    --muted: #676D76;
+    --rule: #D6DAE0;
+    --rule-soft: #E4E7EB;
+    --signal: #14685A;
+    --signal-soft: #14685A22;
+    --counter: #AFB5BD;
+    --warn: #8C5411;
+    --warn-soft: #8C541118;
+
+    --f-sans: "IBM Plex Sans KR", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+    --f-mono: "IBM Plex Mono", ui-monospace, "Courier New", monospace;
+
+    --shell: 62rem;
+    --rail: 7.5rem;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #0E1013;
+      --surface: #16191E;
+      --surface-sunk: #1D2128;
+      --ink: #E7EAED;
+      --ink-soft: #BFC5CC;
+      --muted: #939AA3;
+      --rule: #282D35;
+      --rule-soft: #21252B;
+      --signal: #45B39C;
+      --signal-soft: #45B39C22;
+      --counter: #4A515A;
+      --warn: #D0A055;
+      --warn-soft: #D0A05518;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground: #0E1013;
+    --surface: #16191E;
+    --surface-sunk: #1D2128;
+    --ink: #E7EAED;
+    --ink-soft: #BFC5CC;
+    --muted: #939AA3;
+    --rule: #282D35;
+    --rule-soft: #21252B;
+    --signal: #45B39C;
+    --signal-soft: #45B39C22;
+    --counter: #4A515A;
+    --warn: #D0A055;
+    --warn-soft: #D0A05518;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--f-sans);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .shell {
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding: 0 1.75rem 6rem;
+  }
+
+  /* ---------- shared type ---------- */
+  .eyebrow {
+    font-family: var(--f-mono);
+    font-size: .6875rem;
+    font-weight: 500;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+
+  /* ---------- masthead ---------- */
+  .masthead {
+    padding: 5rem 0 2.75rem;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .masthead h1 {
+    font-size: clamp(2.6rem, 7vw, 4.25rem);
+    font-weight: 700;
+    letter-spacing: -.035em;
+    line-height: 1.02;
+    margin: .9rem 0 0;
+    text-wrap: balance;
+  }
+
+  .masthead .role {
+    font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+    font-weight: 500;
+    color: var(--signal);
+    margin: .75rem 0 0;
+    letter-spacing: -.01em;
+  }
+
+  .thesis {
+    margin: 2rem 0 0;
+    max-width: 34rem;
+    font-size: 1.0625rem;
+    font-weight: 300;
+    color: var(--ink-soft);
+    line-height: 1.78;
+  }
+
+  .thesis strong { font-weight: 600; color: var(--ink); }
+
+  .masthead-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 2rem;
+    margin: 2.25rem 0 0;
+    font-family: var(--f-mono);
+    font-size: .8125rem;
+    color: var(--muted);
+  }
+
+  .masthead-meta b { font-weight: 500; color: var(--ink-soft); }
+
+  /* ---------- record ---------- */
+  .record {
+    padding: 3.5rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .record-head {
+    display: grid;
+    grid-template-columns: var(--rail) 1fr;
+    gap: 0 2rem;
+    align-items: baseline;
+  }
+
+  .record-period {
+    font-family: var(--f-mono);
+    font-size: .75rem;
+    line-height: 1.6;
+    color: var(--muted);
+    padding-top: .45rem;
+  }
+
+  .record-period span { display: block; }
+  .record-period .dur { color: var(--ink-soft); font-weight: 500; }
+
+  .record h2 {
+    font-size: clamp(1.6rem, 4vw, 2.15rem);
+    font-weight: 700;
+    letter-spacing: -.03em;
+    line-height: 1.15;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .record h2 .sub {
+    display: block;
+    font-size: .8125rem;
+    font-family: var(--f-mono);
+    font-weight: 400;
+    letter-spacing: .04em;
+    color: var(--muted);
+    margin-top: .55rem;
+  }
+
+  .record-body {
+    display: grid;
+    grid-template-columns: var(--rail) 1fr;
+    gap: 0 2rem;
+    margin-top: 1.9rem;
+  }
+
+  .record-body > .rail-label {
+    font-family: var(--f-mono);
+    font-size: .6875rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: .3rem;
+  }
+
+  .record-main > * + * { margin-top: 1.6rem; }
+
+  .lede {
+    font-size: 1.0625rem;
+    font-weight: 300;
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: 38rem;
+    line-height: 1.75;
+  }
+
+  .lede b { font-weight: 600; color: var(--ink); }
+
+  /* ---------- measures ---------- */
+  .measures {
+    display: flex;
+    flex-direction: column;
+    gap: .95rem;
+    padding: 1.35rem 1.4rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+  }
+
+  .measure-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    font-family: var(--f-mono);
+    font-size: .6875rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-bottom: .2rem;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+
+  .measure {
+    display: grid;
+    grid-template-columns: 1fr 3.6rem;
+    align-items: center;
+    gap: .35rem .9rem;
+  }
+
+  .measure-label {
+    grid-column: 1;
+    font-size: .8125rem;
+    color: var(--ink-soft);
+    line-height: 1.4;
+  }
+
+  .measure-val {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    text-align: right;
+    font-family: var(--f-mono);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--signal);
+    letter-spacing: -.02em;
+  }
+
+  .measure-val.is-none { color: var(--counter); }
+
+  .bar {
+    grid-column: 1;
+    height: 5px;
+    background: var(--surface-sunk);
+    overflow: hidden;
+  }
+
+  .bar i {
+    display: block;
+    height: 100%;
+    background: var(--signal);
+  }
+
+  .bar i.is-none { background: var(--counter); }
+
+  .measure-note {
+    grid-column: 1 / -1;
+    font-size: .75rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ---------- work list ---------- */
+  .work { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 1.35rem; }
+
+  .work > li { padding-left: 1.1rem; border-left: 2px solid var(--signal-soft); }
+
+  .work h3 {
+    font-size: .9375rem;
+    font-weight: 600;
+    margin: 0 0 .3rem;
+    letter-spacing: -.01em;
+  }
+
+  .work p { margin: 0; font-size: .9375rem; color: var(--ink-soft); line-height: 1.7; }
+  .work p + p { margin-top: .45rem; }
+  .work b { font-weight: 600; color: var(--ink); }
+
+  .quote {
+    font-size: .9375rem;
+    font-weight: 500;
+    color: var(--ink);
+    border-left: 2px solid var(--signal);
+    padding: .1rem 0 .1rem .85rem;
+    margin: .7rem 0 0;
+    line-height: 1.65;
+  }
+
+  /* ---------- data table ---------- */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--rule); background: var(--surface); }
+
+  table { border-collapse: collapse; width: 100%; font-size: .8125rem; min-width: 26rem; }
+
+  th, td { padding: .55rem .85rem; text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; white-space: normal; }
+
+  thead th {
+    font-family: var(--f-mono);
+    font-size: .6875rem;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  tbody tr + tr td { border-top: 1px solid var(--rule-soft); }
+  tbody td { font-family: var(--f-mono); color: var(--ink-soft); }
+  tbody td:first-child { font-family: var(--f-sans); color: var(--ink); }
+  td.hi { color: var(--signal); font-weight: 600; }
+  td.lo { color: var(--muted); }
+
+  /* ---------- notes ---------- */
+  .note {
+    background: var(--warn-soft);
+    border-left: 2px solid var(--warn);
+    padding: .8rem 1rem;
+    font-size: .8125rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+
+  .note b { color: var(--warn); font-weight: 600; }
+
+  .boundary {
+    border: 1px solid var(--rule);
+    border-left: 2px solid var(--counter);
+    padding: .9rem 1.1rem;
+    background: var(--surface);
+  }
+
+  .boundary p.eyebrow { margin-bottom: .45rem; }
+  .boundary ul { margin: 0; padding-left: 1.05rem; font-size: .8125rem; color: var(--muted); line-height: 1.7; }
+  .boundary li + li { margin-top: .2rem; }
+  .boundary b { color: var(--ink-soft); font-weight: 500; }
+
+  /* ---------- stack ---------- */
+  .stack { display: flex; flex-wrap: wrap; gap: .35rem; }
+
+  .chip {
+    font-family: var(--f-mono);
+    font-size: .6875rem;
+    letter-spacing: .02em;
+    color: var(--ink-soft);
+    background: var(--surface-sunk);
+    padding: .22rem .5rem;
+  }
+
+  /* ---------- closing ---------- */
+  .closing { padding: 4rem 0 0; }
+
+  .closing h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -.025em;
+    margin: .9rem 0 1.4rem;
+  }
+
+  .closing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.75rem;
+  }
+
+  .closing-grid section h3 {
+    font-size: .875rem;
+    font-weight: 600;
+    margin: 0 0 .4rem;
+    padding-bottom: .4rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .closing-grid section p { margin: 0; font-size: .875rem; color: var(--ink-soft); line-height: 1.7; }
+
+  @media (max-width: 46rem) {
+    .record-head, .record-body { grid-template-columns: 1fr; gap: .55rem 0; }
+    .record-period { padding-top: 0; display: flex; gap: .75rem; }
+    .record-body > .rail-label { padding-top: 1.1rem; }
+    .masthead { padding-top: 3.25rem; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bar i { animation: grow .8s cubic-bezier(.2,.7,.3,1) both; }
+    @keyframes grow { from { transform: scaleX(0); transform-origin: left; } }
+  }
+</style>
+
+<div class="shell">
+
+  <header class="masthead">
+    <p class="eyebrow">Portfolio · 2026.08</p>
+    <h1>김진욱</h1>
+    <p class="role">AI 백엔드 개발자</p>
+    <p class="thesis">
+      만든 것을 스스로 재는 방식으로 일합니다. 세 프로젝트 모두 <strong>검증셋을 직접 설계해
+      개선 전후를 실측</strong>했고, 그 과정에서 <strong>개선안이 오히려 나빠지는 반례</strong>도
+      함께 남겼습니다. 아래 기여도는 전부 저장소 <span class="num">git blame</span> 실측치이며,
+      제 것이 아닌 부분은 그대로 적었습니다.
+    </p>
+    <div class="masthead-meta">
+      <span><b>Java</b> · Spring Boot · JPA</span>
+      <span><b>Python</b> · Django · FastAPI</span>
+      <span><b>AI</b> · RAG · 프롬프트 하네스</span>
+      <span><b>Infra</b> · Docker · AWS</span>
+    </div>
+  </header>
+
+  <!-- ============ 1. 냥토닥 ============ -->
+  <article class="record">
+    <div class="record-head">
+      <div class="record-period">
+        <span>2025.08 — 11</span>
+        <span class="dur">10주</span>
+        <span>백엔드 5명</span>
+      </div>
+      <h2>
+        냥토닥
+        <span class="sub">취업 준비생 정서관리 서비스 · 카카오테크 캠퍼스 최종 팀 프로젝트</span>
+      </h2>
+    </div>
+
+    <div class="record-body">
+      <p class="rail-label">개요</p>
+      <div class="record-main">
+        <p class="lede">
+          일기를 쓰면 고양이 캐릭터가 코멘트를 달고 <b>감정 점수(−10~10)를 산출</b>해,
+          그 감정 상태에 맞는 미션을 추천하는 서비스. 저는 팀에서
+          <b>LLM 연동 레이어를 자원해 맡았습니다.</b>
+        </p>
+
+        <div class="stack">
+          <span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">JPA</span>
+          <span class="chip">MySQL</span><span class="chip">Spring Security</span><span class="chip">OpenAI API</span>
+          <span class="chip">Testcontainers</span>
+        </div>
+
+        <div class="measures">
+          <div class="measure-title"><span>기여도 실측</span><span>git blame</span></div>
+          <div class="measure">
+            <span class="measure-label">최종 코드 소유 <span class="num">1,428 / 7,540</span> LOC</span>
+            <span class="measure-val">19%</span>
+            <span class="bar"><i style="width:19%"></i></span>
+            <span class="measure-note">커밋 51개. 담당 영역은 LLM 연동 전반 · 감정 도메인 · 관리자 기능.</span>
+          </div>
+        </div>
+
+        <ul class="work">
+          <li>
+            <h3>프롬프트 관리 구조를 문제로 정의하고 외부화</h3>
+            <p>
+              개인 프로젝트에서 프롬프트가 코드에 하드코딩돼 고생했던 경험을 문제로 잡고,
+              대안을 조사해 <b>프롬프트 5종을 YAML 리소스로 분리</b>했습니다.
+              기동 시 한 번 로드해 요청마다 파일을 읽지 않고, 원본을 방어적으로 복사해
+              <b>프롬프트 불변성을 유지</b>했습니다.
+            </p>
+            <p>
+              few-shot 예시가 <span class="num">user/assistant</span> 쌍의 리스트 구조라
+              평문으로는 표현할 수 없었고, 타입 객체로 바로 역직렬화할 수 있다는 점이 결정 근거가 됐습니다.
+            </p>
+          </li>
+          <li>
+            <h3>AI 채팅 장기 기억과 위험도 추적</h3>
+            <p>
+              대화 맥락을 누적하는 <span class="num">ChatMemory</span>를 만들어 시스템 프롬프트에 주입하고,
+              대화에서 정서 위기 신호를 추적하는 <span class="num">DangerState</span>를 감정 도메인에 넣었습니다.
+              <b>AI가 사용자를 기억하게 만드는 문제</b>는 이후 프로젝트에서도 계속 다루게 됩니다.
+            </p>
+          </li>
+          <li>
+            <h3>로컬에서 재현되지 않던 버그</h3>
+            <p>
+              오래 헤맸는데 원인은 허무할 만큼 단순했습니다. nginx가 HTTPS를 종료하고 HTTP로 넘기는
+              구성에서 리다이렉트가 발생했고, <b><span class="num">301/302</span>는 메서드를 보존하지 않아
+              POST가 GET으로 바뀌고 있었습니다.</b> <span class="num">307/308</span>로 바꿔 해결했습니다.
+              로컬에서 재현되지 않는 버그는 환경 차이라는 걸 처음 체감한 경험입니다.
+            </p>
+          </li>
+          <li>
+            <h3>DDD를 택했고, 그 비용을 배웠습니다</h3>
+            <p>
+              팀이 자발적으로 DDD 구조를 잡았습니다. 도메인 모델과 JPA 엔티티를 분리하고,
+              리포지토리 인터페이스와 구현을 갈라 의존성을 역전시켰습니다.
+              멘토는 <b>“DDD는 전략적 요소가 많아 생각보다 어렵다”</b>며 절충안을 권했지만
+              저희는 그보다 더 들어갔습니다.
+            </p>
+            <p>
+              결과적으로 파일이 불어나며 후반 개발 속도가 떨어졌습니다. 팀원 간 격차로 부하가
+              상위 두 명에게 쏠렸는데, <b>저 역시 파일이 많아지자 헷갈리고 느려졌습니다.</b>
+              구조를 여러 번 설명하고 함께 공부했지만 잘 풀리지 않았습니다.
+            </p>
+            <p class="quote">
+              공부로서는 값진 경험이었지만, 결과물만 놓고 보면 설계가 다소 투박하더라도
+              팀원들이 이해하기 쉬운 구조가 협업에는 나았을 것 같습니다.
+            </p>
+            <p>
+              방법론이 아니라 <b>방법론의 비용</b>을 배웠고, 설계 기준을 구조적 완성도에서
+              <b>팀이 이해하고 굴릴 수 있는가</b>로 옮겼습니다. 이 문제는 다음 캠프의 팀 프로젝트에서
+              분업 가능한 구조를 먼저 만드는 방식으로 다시 풀었습니다.
+            </p>
+          </li>
+        </ul>
+
+        <div class="boundary">
+          <p class="eyebrow">경계</p>
+          <ul>
+            <li><b>CI/CD 파이프라인 구축은 팀원 담당</b>입니다. 저는 그 환경에서 개발했고 구성을 설명할 수 있는 수준입니다.</li>
+            <li>배포는 <b>개발 서버까지</b>입니다. 실서비스 운영 경험은 없습니다.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ============ 2. WOOK'S CODING ============ -->
+  <article class="record">
+    <div class="record-head">
+      <div class="record-period">
+        <span>2026.07.02 — 07.13</span>
+        <span class="dur">12일</span>
+        <span>4명 · 팀장</span>
+      </div>
+      <h2>
+        WOOK’S CODING
+        <span class="sub">AI 코딩 학습 플랫폼 · SKN AI캠프 4차 프로젝트</span>
+      </h2>
+    </div>
+
+    <div class="record-body">
+      <p class="rail-label">개요</p>
+      <div class="record-main">
+        <p class="lede">
+          기존 AI 코딩 도구는 정답을 그대로 알려줘 스스로 사고할 기회를 뺏고, 사용자가 무엇에 약한지
+          기억하지 못합니다. 그래서 <b>정답 대신 단계별 힌트</b>를 주고,
+          <b>오답을 RAG로 축적</b>해 학습자를 기억하는 플랫폼을 만들었습니다.
+        </p>
+
+        <div class="stack">
+          <span class="chip">Python</span><span class="chip">Django</span><span class="chip">FastAPI</span>
+          <span class="chip">PostgreSQL</span><span class="chip">ChromaDB</span><span class="chip">OpenAI Embeddings</span>
+          <span class="chip">Docker</span><span class="chip">AWS EC2 · RDS</span><span class="chip">Nginx</span>
+        </div>
+
+        <div class="measures">
+          <div class="measure-title"><span>기여도 실측</span><span>git blame · Python</span></div>
+          <div class="measure">
+            <span class="measure-label">AI · RAG 레이어 <span class="num">fastapi_app/</span></span>
+            <span class="measure-val">91%</span>
+            <span class="bar"><i style="width:91%"></i></span>
+          </div>
+          <div class="measure">
+            <span class="measure-label">배포 <span class="num">deploy/</span></span>
+            <span class="measure-val">100%</span>
+            <span class="bar"><i style="width:100%"></i></span>
+          </div>
+          <div class="measure">
+            <span class="measure-label">전체 Python <span class="num">6,301 / 10,400</span> LOC</span>
+            <span class="measure-val">61%</span>
+            <span class="bar"><i style="width:61%"></i></span>
+          </div>
+        </div>
+
+        <ul class="work">
+          <li>
+            <h3>바꿀 것은 분리하고, 위험한 것은 격리한다</h3>
+            <p>
+              아키텍처를 네 원칙으로 잡았습니다. <b>서비스 로직(Django)과 AI/RAG(FastAPI)를 분리</b>해
+              모델이나 프롬프트를 바꿔도 서비스 본체가 흔들리지 않게 했고, 호출은
+              <b>Django → FastAPI 한 방향</b>만 허용해 순환 의존을 없앴습니다.
+            </p>
+            <p>
+              원천 데이터는 PostgreSQL, 임베딩은 ChromaDB가 소유하며 <b>FastAPI는 RDB에 직접 접근하지
+              않습니다.</b> 신뢰할 수 없는 사용자 코드는 <b>별도 서버의 격리 도커 컨테이너</b>에서만 실행하고,
+              MVP 단계에서는 큐를 두지 않고 <span class="num">FOR UPDATE SKIP LOCKED</span>로
+              작업을 한 건씩 선점했습니다.
+            </p>
+          </li>
+          <li>
+            <h3>오답노트 검색 고도화 — 가설을 세우고 벤치마크로 검증</h3>
+            <p>
+              v0는 오답노트 한 건을 <b>단일 벡터</b>로 인덱싱했습니다. 문제 원문·코드·에러가 한 덩어리라
+              <b>같은 실수인데 문제 주제가 다르면 못 찾고, 주제만 같으면 엉뚱한 노트를 찾아왔습니다.</b>
+            </p>
+            <p>
+              노이즈가 신호를 덮는다고 보고 세 가지를 바꿨습니다. 문제 원문·제출 코드를 인덱스에서
+              <b>제외</b>하고, 회고와 AI 코멘트를 <b>섹션 단위로 쪼개 멀티 청킹</b>했으며,
+              여러 섹션에서 고르게 닮은 노트와 한 섹션이 강하게 일치하는 노트를 함께 잡도록
+              <b>mean·max 가중 스코어링</b>을 설계했습니다.
+            </p>
+            <p>
+              평가는 직접 만들었습니다. 4개 오류 유형 × 5노트 = <b>합성 오답노트 20건</b>을 만들되,
+              문제 주제를 오류 유형과 무관하게 <b>일부러 섞어</b> “같은 실수라도 문제마다 코드가 다르다”는
+              실제 상황을 재현했습니다.
+            </p>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>지표</th><th>v0</th><th>v1</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Precision@4</td><td class="lo">0.625</td><td class="hi">1.000</td></tr>
+                  <tr><td>Recall@4</td><td class="lo">0.625</td><td class="hi">1.000</td></tr>
+                  <tr><td>MRR</td><td class="lo">0.742</td><td class="hi">1.000</td></tr>
+                  <tr><td>nDCG@4</td><td class="lo">0.618</td><td class="hi">1.000</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="note">
+              <b>측정 조건.</b> 합성 오답노트 20건에 대한 20쿼리 평균입니다. 실서비스 데이터가 아니며,
+              벤치마크는 재현 가능한 스크립트로 저장소에 남아 있습니다.
+            </div>
+          </li>
+          <li>
+            <h3>가장 값진 결과는 개선이 아니라 반례였습니다</h3>
+            <p>
+              같은 v1 구조인데 <b>임베더를 바꾸면 결과가 정반대였습니다.</b> 결정적 해시 BoW로는
+              Precision@4가 <span class="num">0.24~0.54</span>로 <b>오히려 v0보다 나빴습니다.</b>
+            </p>
+            <p>
+              원인을 파보니, 짧은 한국어 청크에서는 조사와 공통어가 유사도 하한을 끌어올려
+              변별력이 무너지고 저차원 해시 충돌까지 겹쳤습니다.
+            </p>
+            <p class="quote">
+              짧은 청크로 쪼개 매칭하는 방식은 시맨틱 임베딩을 전제로 한다 —
+              개선안이 항상 개선인 것은 아니다.
+            </p>
+            <p>
+              운영에도 반영했습니다. 임베더가 바뀌면 벡터 차원이 달라지므로
+              <b>컬렉션명을 임베더 서명으로 버저닝</b>하고 기존 컬렉션은 지우지 않았습니다.
+            </p>
+          </li>
+          <li>
+            <h3>사용자를 기억하는 상태 메모리</h3>
+            <p>
+              학습 이력과 사고 방식을 요약한 <span class="num">coding_state</span>를 두고,
+              매번 새로 쓰지 않고 <b>직전 상태 위에 변화만 갱신</b>해 실제 메모리처럼 축적되게 했습니다.
+              냥토닥의 <span class="num">ChatMemory</span>에서 이어진 문제의식입니다.
+            </p>
+          </li>
+        </ul>
+
+        <div class="boundary">
+          <p class="eyebrow">경계</p>
+          <ul>
+            <li>오답노트 RAG의 <b>초기 구현과 인덱싱(v0)은 팀원</b>이 했고, 제가 한 것은 <b>v1 고도화</b>입니다 — 섹션 멀티 청킹, mean·max 스코어링, 평가 벤치마크 설계.</li>
+            <li>12일에 이 규모를 만들면서 <b>AI 코딩 도구를 사용</b>했습니다. 아키텍처 원칙, RAG v1 가설, 벤치마크 설계는 제 판단이고, 구현 속도를 도구로 냈습니다.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ============ 3. 법인카드 정산 ============ -->
+  <article class="record">
+    <div class="record-head">
+      <div class="record-period">
+        <span>2026.07.15 — 08.28</span>
+        <span class="dur">6주</span>
+        <span>5명</span>
+      </div>
+      <h2>
+        법인카드 정산 자동화 플랫폼
+        <span class="sub">Hybrid AI 사내 정산 시스템 · SKN AI캠프 파이널 프로젝트</span>
+      </h2>
+    </div>
+
+    <div class="record-body">
+      <p class="rail-label">개요</p>
+      <div class="record-main">
+        <p class="lede">
+          법인카드 정산을 <b>3개 AI 에이전트 + 결정론적 룰 엔진 + 사람의 최종 확정</b>으로 자동화한
+          사내 플랫폼. 제품의 핵심 서사는
+          <b>“규정 문서를 올리면 룰이 자라나고, 룰이 쌓일수록 자동 확정이 는다”</b>입니다.
+        </p>
+
+        <div class="stack">
+          <span class="chip">Django · DRF</span><span class="chip">FastAPI</span><span class="chip">React</span>
+          <span class="chip">PostgreSQL</span><span class="chip">ChromaDB</span><span class="chip">FastMCP</span>
+          <span class="chip">OpenAI</span><span class="chip">docling</span><span class="chip">Docker Compose</span>
+        </div>
+
+        <div class="measures">
+          <div class="measure-title"><span>기여도 실측</span><span>git blame · 65,053 LOC</span></div>
+          <div class="measure">
+            <span class="measure-label">백엔드 <span class="num">apps/core</span> — 룰 엔진 · 상태머신 · 시드</span>
+            <span class="measure-val">94%</span>
+            <span class="bar"><i style="width:94%"></i></span>
+          </div>
+          <div class="measure">
+            <span class="measure-label">프론트엔드 <span class="num">apps/web</span></span>
+            <span class="measure-val">74%</span>
+            <span class="bar"><i style="width:74%"></i></span>
+          </div>
+          <div class="measure">
+            <span class="measure-label">AI 오케스트레이터 <span class="num">apps/ai</span> — 팀원과 공동</span>
+            <span class="measure-val">49%</span>
+            <span class="bar"><i style="width:49%"></i></span>
+          </div>
+          <div class="measure">
+            <span class="measure-label">이상탐지 모델링 <span class="num">ml/</span> — 팀원 담당</span>
+            <span class="measure-val is-none">0%</span>
+            <span class="bar"><i class="is-none" style="width:1.5%"></i></span>
+            <span class="measure-note">전체 <span class="num">48,407 / 65,053</span> LOC · 커밋 140개(머지 제외 전체의 50%).</span>
+          </div>
+        </div>
+
+        <ul class="work">
+          <li>
+            <h3>AI는 판정을 예측하지 않습니다</h3>
+            <p>
+              정산 승인 여부는 <b>결정론적 룰 엔진</b>이 정하고, AI는 초안 작성·규정 해석·위험 검토를 맡습니다.
+              에이전트가 판정을 추측하는 대신 <b>엔진을 dry-run해 실제 결과를 받아옵니다.</b>
+              돈이 걸린 판단에서 확률적 출력이 최종 결론이 되면 안 된다고 봤습니다.
+            </p>
+            <p>
+              인가는 역할이 아니라 <b>Capability로 판정</b>합니다.
+              <span class="num">유효능력 = 역할 기본값 ∪ 개인 추가부여</span>로 두어
+              같은 직책이라도 사람마다 권한을 다르게 줄 수 있고, 백엔드에서 강제됩니다.
+            </p>
+          </li>
+          <li>
+            <h3>룰 엔진 검증 — 규정이 쌓일수록 자동 확정이 오른다</h3>
+            <p>
+              먼저 관점을 정했습니다. <b>룰 엔진은 잘못을 찾는 탐지기가 아니라, 규칙으로 결론 낼 수 있는
+              건을 골라내는 분류기</b>입니다. 그래서 <b>검토는 실패가 아니라 회계가 아직 정의하지 않은
+              영역의 크기</b>이고, 승인은 “위반을 못 찾았다”가 아니라 “기준을 만족했다”여야 합니다.
+            </p>
+            <p>
+              검증셋 <b>300건</b>을 만들어 룰 그래프 <b>7개 버전 전부</b>에 돌렸습니다.
+              위반은 <b>한 번에 하나만 뒤집어</b> 어느 룰이 잡았는지 가려지지 않게 했습니다.
+            </p>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>룰 그래프</th><th>자동처리율</th><th>오탐율</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>v1 — 기본 게이트만</td><td class="lo">26%</td><td>0%</td></tr>
+                  <tr><td>v7 — 규정 5종 반영</td><td class="hi">100%</td><td class="hi">0%</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              청탁금지법 관련 건은 <b>검증셋에서 일부러 뺐습니다.</b> 자동 반려도 자동 승인도 위험해
+              의도적으로 사람에게 넘기도록 만든 룰인데, 검증셋에 넣으면 그 정책적 선택이
+              오탐으로 잡히거나 자동처리율을 깎기 때문입니다.
+            </p>
+            <div class="note">
+              <b>측정 조건.</b> 자체 검증셋 300건 기준이며 실사용 데이터가 아닙니다.
+              별도 시연 데이터(정산 299건) 기준 자동처리율은 <span class="num">87.2%</span>입니다.
+            </div>
+          </li>
+          <li>
+            <h3>LLM은 잘 되게 만들 수 없고, 틀렸을 때 드러나게 만들 수 있습니다</h3>
+            <p>
+              모델을 바꾸거나 프롬프트를 다듬기 전에 <b>틀릴 수 있는 자리를 구조로 막는 일</b>을 먼저 했습니다.
+              세 가지를 원칙으로 뒀습니다. 모델이 <b>낼 수 없어야 하는 값은 스키마에서 빼고</b>(지시로 막으면
+              지켜지지 않습니다), <b>프롬프트와 검증이 같은 출처를 보게</b> 하며,
+              <b>조용한 실패를 만들지 않습니다.</b>
+            </p>
+            <p>
+              그 중심으로 <b>컨텍스트 카탈로그를 단독으로 만들었습니다.</b> DSL 문법·값 어휘·판정 선택지 등
+              프롬프트에 실리는 도메인 어휘를 살아 있는 모델에서 조립해,
+              <b>어떤 리터럴도 이 계층에서 새로 태어나지 않게</b> 했습니다.
+              프롬프트 블록과 검증 기준이 같은 출처에서 나오므로 “목록에서 고르라”는 지시가 실제로 검증됩니다.
+            </p>
+            <p>
+              값 어휘를 강제하지 않으면 문서 표기가 그대로 들어와 키가 어긋나고
+              <b>룩업이 매번 기본값으로 조용히 떨어집니다 — 에러도 로그도 없이.</b>
+              검사에 걸리면 문제를 문장으로 적어 다시 부르되, <b>재시도가 실패해도 첫 결과를 버리지 않습니다.</b>
+              통째로 사라지면 그게 있었다는 것조차 알 수 없기 때문입니다.
+            </p>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>규정 별표 추출</th><th>이전</th><th>이후</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>자동검사 경고</td><td class="lo">3~4건</td><td class="hi">0건</td></tr>
+                  <tr><td>그대로 승인 가능</td><td class="lo">0건</td><td class="hi">12건</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </li>
+          <li>
+            <h3>실패의 원인을 층으로 갈랐습니다</h3>
+            <p>
+              증빙 서식 판독이 계속 틀렸습니다. 「부서」로 체크한 것을 「팀」으로 읽었는데,
+              <b>표와 텍스트는 전부 정확</b>했으므로 모델이 아니라 형식의 문제로 보고 선택값을 텍스트로 찍었습니다.
+              「포함 (포함 / 미포함)」을 뒤의 「미포함」으로 읽는 것도 값만 적어 해결했습니다.
+            </p>
+            <p>
+              그런데 서식을 두 번 고쳐도 두 건이 남았습니다. 「주류 포함: 예」를 <span class="num">false</span>로,
+              참석 「5명」을 <span class="num">58</span>로 읽었고 <b>둘 다 확신도가 1.00이라 신뢰도 게이트로도
+              거를 수 없었습니다.</b> 여기서야 모델이 원인이라고 판단하고 상위 모델로 올렸습니다.
+            </p>
+          </li>
+          <li>
+            <h3>시연 데이터도 판정을 손으로 박지 않습니다</h3>
+            <p>
+              상태·판정 로그·전표·검토 이력을 전부 <b>실제 상태 전이를 태워서</b> 만들었습니다.
+              시드는 사실만 정하고 판정은 기대만 적으며, <b>엔진이 다른 답을 내면 불일치 목록을 출력합니다.</b>
+            </p>
+            <p>
+              이게 실제로 일을 했습니다. 「검토를 거쳐 승인」 시나리오 몇 건이 두 달 내내 성립하지 않고
+              있었는데 — 회식 1인당 한도 초과는 검토가 아니라 반려였고, 심야·주말 룰은 게이트에서
+              사라져 있었습니다 — <b>그게 이 목록으로 드러났습니다.</b> 룰이 바뀌면 시드가 그 자리에서 알려줍니다.
+            </p>
+          </li>
+        </ul>
+
+        <div class="boundary">
+          <p class="eyebrow">경계</p>
+          <ul>
+            <li><b>에이전트 본체는 팀원과 공동</b>이며, 오히려 팀원 기여가 더 큽니다. 제 몫은 하네스·컨텍스트 카탈로그·증빙 판독입니다.</li>
+            <li><b>RAG 모듈은 팀원 주도</b>입니다.</li>
+            <li><b>이상탐지 모델링은 팀원 담당</b>으로, 제 기여는 없습니다. 저는 서빙 연동과 컷오프 조정만 했습니다.</li>
+            <li>6주에 65,000 LOC 규모로, <b>AI 코딩 도구를 사용</b>했습니다. 설계와 검증 기준은 제 판단입니다.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ============ closing ============ -->
+  <section class="closing">
+    <p class="eyebrow">일하는 방식</p>
+    <h2>세 프로젝트에서 반복된 것</h2>
+    <div class="closing-grid">
+      <section>
+        <h3>만들고 나서 잽니다</h3>
+        <p>
+          오답노트 RAG는 합성 20쿼리 벤치마크를, 룰 엔진은 300건 검증셋을 직접 설계했습니다.
+          숫자가 없으면 무엇이 나아졌는지 말할 수 없다고 생각합니다.
+        </p>
+      </section>
+      <section>
+        <h3>반례를 남깁니다</h3>
+        <p>
+          RAG v1은 임베더에 따라 v0보다 나빠졌고, 그 사실을 지우지 않고 원인을 규명해
+          운영 설정에 반영했습니다. 잘된 결과만 남기면 다음에 같은 실수를 합니다.
+        </p>
+      </section>
+      <section>
+        <h3>경계를 정확히 씁니다</h3>
+        <p>
+          기여도는 전부 <span class="num">git blame</span> 실측이고, 제 것이 아닌 부분은 그대로 적었습니다.
+          팀 프로젝트에서 무엇이 내 판단이었는지 구분하지 못하면 그 경험은 제 것이 아닙니다.
+        </p>
+      </section>
+    </div>
+  </section>
+
+</div>
